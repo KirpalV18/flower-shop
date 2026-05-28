@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>
+    rock
+  </button>
+  <button>
+    paper
+  </button>
+  <button>
+    scissors
+  </button>
+  <script>
+    
+    
+    function playGame(playerMove) {
+      const computerMove = pickComputerMove();
+
+    }
+
+    
+    
+    
+    
+    
+    function pickComputerMove() {
+      let computerMove = '';
+      const randumNum = Math.random();
+    
+      if (randumNum > 0 && randumNum <= 1 / 3) {
+        computerMove = 'rock';
+      } else if (randumNum > 1/3 && randumNum <= 2 / 3) {
+        computerMove = 'paper';
+      } else if (randumNum > 2/3 && randumNum <= 1) {
+        computerMove = 'scissors';
+    }
+    return computerMove;
+  }
+    
+    
+    
+    
+    
+    
+    /*
+    [a] = [1,2,3,4,5]
+    console.log(a);
+    */
+  </script>
+</body>
+</html>

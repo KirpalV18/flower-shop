@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Contact — PetalCrest</title>
+<style>
+:root {
+  --rose: #b85c6e;
+  --rose-light: #f7e8ec;
+  --rose-mid: #e8c4cd;
+  --rose-deep: #7a3244;
+  --cream: #fdf8f4;
+  --warm-white: #fff9f6;
+  --ink: #1e1612;
+  --muted: #7a6a64;
+  --border: rgba(184,92,110,0.15);
+  --gold: #c9a96e;
+  --gold-light: #f5edd9;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --header-h: 80px;
+  --transition: 0.4s cubic-bezier(0.25,0.8,0.25,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  padding-top: var(--header-h);
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* HEADER */
+.header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  height: var(--header-h);
+  background: rgba(253,248,244,0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: box-shadow var(--transition);
+}
+.header.scrolled { box-shadow: 0 2px 30px rgba(122,50,68,0.08); }
+.header-inner {
+  width: 92%; max-width: 1400px;
+  display: flex; align-items: center; gap: 24px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-mark {
+  width: 38px; height: 38px; background: var(--rose-deep); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 20px; color: #fff; font-style: italic; flex-shrink: 0;
+}
+.logo-text {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  color: var(--ink); letter-spacing: 0.5px; line-height: 1;
+}
+.logo-text span { color: var(--rose); }
+.search-wrap {
+  flex: 1; max-width: 500px; margin-left: 32px;
+  display: flex; align-items: center;
+  border: 1px solid var(--rose-mid); border-radius: 30px; overflow: hidden;
+  background: #fff; transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-wrap:focus-within { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(184,92,110,0.1); }
+.search-wrap input {
+  flex: 1; border: none; outline: none; padding: 10px 18px;
+  font-family: var(--font-body); font-size: 14px; color: var(--ink); background: transparent;
+}
+.search-wrap input::placeholder { color: var(--muted); }
+.search-btn {
+  padding: 10px 20px; background: var(--rose); border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  color: #fff; letter-spacing: 0.5px; transition: background var(--transition);
+}
+.search-btn:hover { background: var(--rose-deep); }
+.nav { display: flex; align-items: center; gap: 32px; margin-left: auto; flex-shrink: 0; }
+.nav a {
+  font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); transition: color var(--transition); position: relative;
+}
+.nav a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--rose); transition: width var(--transition);
+}
+.nav a:hover { color: var(--rose); }
+.nav a:hover::after { width: 100%; }
+.nav a.active { color: var(--ink); }
+.nav a.active::after { width: 100%; background: var(--ink); }
+.signup-btn {
+  padding: 9px 22px; border: 1px solid var(--rose); border-radius: 30px;
+  background: transparent; font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  color: var(--rose); cursor: pointer; letter-spacing: 0.5px; transition: all var(--transition);
+}
+.signup-btn:hover { background: var(--rose); color: #fff; }
+
+/* PAGE HERO */
+.page-hero {
+  position: relative; overflow: hidden;
+  background: var(--rose-light); min-height: 46vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #fdf0f3 0%, #f0e4ea 50%, #ece0e8 100%);
+}
+.page-hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.2;
+}
+/*.page-hero-inner {
+  position: relative; z-index: 2;
+  text-align: center; padding: 80px 24px;
+}*/
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 92%;
+  max-width: 1400px;
+  padding: 80px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: left;
+}
+.page-hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--rose); margin-bottom: 20px;
+}
+.page-hero-label::before, .page-hero-label::after {
+  content: ''; width: 30px; height: 1px; background: var(--rose);
+}
+.page-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 88px); font-weight: 300; line-height: 1.1; color: var(--ink);
+}
+.page-hero h1 em { font-style: italic; color: var(--rose); }
+.page-hero p {
+  font-size: 17px;
+  color: var(--muted);
+  font-weight: 300;
+  max-width: 520px;
+  margin: 24px 0 0;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+  width: 92%; max-width: 1400px; margin: 0 auto; padding: 20px 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border);
+}
+.breadcrumb a { color: var(--rose); }
+
+/* CONTACT SECTION */
+.contact-section { padding: 80px 0 100px; }
+.contact-inner {
+  width: 92%; max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+}
+.contact-info {}
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--rose); margin-bottom: 20px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--rose); }
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 56px); font-weight: 300; line-height: 1.15;
+  color: var(--ink); margin-bottom: 20px;
+}
+.contact-heading em { font-style: italic; color: var(--rose); }
+.contact-sub {
+  font-size: 16px; color: var(--muted); line-height: 1.8;
+  font-weight: 300; margin-bottom: 48px;
+}
+.info-cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.info-card {
+  display: flex; align-items: center; gap: 16px;
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 20px;
+  transition: all var(--transition);
+}
+.info-card:hover {
+  border-color: var(--rose-mid);
+  box-shadow: 0 8px 30px rgba(122,50,68,0.08);
+  transform: translateX(4px);
+}
+.info-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--rose-light); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.info-text {}
+.info-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; margin-bottom: 4px;
+}
+.info-value { font-size: 15px; color: var(--ink); font-weight: 400; }
+.contact-hours {
+  background: var(--rose-deep); color: #fff;
+  border-radius: 20px; padding: 28px 28px;
+}
+.hours-title {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0.7; margin-bottom: 16px;
+}
+.hours-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-row .day { opacity: 0.7; }
+.hours-row .time { font-weight: 500; }
+
+/* FORM */
+.contact-form-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 48px;
+  box-shadow: 0 10px 60px rgba(122,50,68,0.06);
+  transition: box-shadow var(--transition);
+}
+.contact-form-wrap:hover {
+  box-shadow: 0 20px 80px rgba(122,50,68,0.1);
+}
+.form-heading {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 300; color: var(--ink);
+  margin-bottom: 8px;
+}
+.form-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; font-weight: 300; }
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.5px; color: var(--ink); margin-bottom: 8px;
+}
+.form-input, .form-textarea {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid var(--rose-mid);
+  border-radius: 10px;
+  font-family: var(--font-body); font-size: 15px;
+  color: var(--ink); background: var(--cream);
+  transition: all var(--transition);
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--rose);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(184,92,110,0.1);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); font-weight: 300; }
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.error-msg {
+  font-size: 12px; color: #c0392b; margin-top: 6px;
+  display: none;
+}
+.error-msg.show { display: block; }
+.form-input.error, .form-textarea.error {
+  border-color: #c0392b;
+  background: #fff5f5;
+}
+.submit-btn {
+  width: 100%;
+  padding: 15px 32px;
+  background: var(--rose-deep);
+  color: #fff;
+  border: none; border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 15px; font-weight: 500;
+  letter-spacing: 0.5px; cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:hover {
+  background: var(--rose);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(122,50,68,0.25);
+}
+.submit-btn:active { transform: translateY(0); }
+.success-banner {
+  display: none;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: #f0faf4;
+  border: 1px solid #a8d8b9;
+  border-radius: 10px;
+  color: #2d6a4f;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.success-banner.show { display: block; }
+
+/* FOOTER */
+.footer { background: #f9f2f4; border-top: 1px solid var(--border); }
+.footer-top {
+  width: 92%; max-width: 1400px; margin: 0 auto;
+  padding: 72px 0 48px;
+  display: grid; grid-template-columns: 280px 1fr; gap: 80px;
+}
+.footer-brand p {
+  font-size: 14px; color: var(--muted); line-height: 1.8;
+  font-weight: 300; max-width: 220px; margin: 16px 0 24px;
+}
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.footer-map { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); height: 160px; }
+.footer-map iframe { width: 100%; height: 100%; display: block; border: none; }
+.footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 8px; }
+.footer-col-title {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ink); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a { font-size: 14px; color: var(--muted); font-weight: 300; transition: color var(--transition); }
+.footer-col ul li a:hover { color: var(--rose); }
+.footer-partners {
+  border-top: 1px solid var(--border); padding: 24px 0;
+  width: 92%; max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.partners-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+.partner-pill { padding: 5px 16px; border-radius: 20px; border: 1px solid var(--border); font-size: 12px; color: var(--muted); transition: all var(--transition); cursor: pointer; }
+.partner-pill:hover { border-color: var(--rose); color: var(--rose); }
+.see-all { margin-left: auto; font-size: 12px; color: var(--rose); cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 4px; transition: gap var(--transition); }
+.see-all:hover { gap: 8px; }
+.footer-bottom { background: var(--rose-deep); color: rgba(255,255,255,0.7); text-align: center; padding: 20px; font-size: 13px; letter-spacing: 0.5px; }
+.footer-bottom strong { color: #fff; }
+
+@media (max-width: 1000px) {
+  .contact-inner { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 48px; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :root { --header-h: auto; }
+  .header { position: static; }
+  body { padding-top: 0; }
+  .header-inner { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .search-wrap { order: 3; width: 100%; margin-left: 0; max-width: 100%; }
+  .nav { margin-left: 0; gap: 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <div class="logo-mark">P</div>
+      <div class="logo-text">Petal<span>Crest</span></div>
+    </a>
+    <div class="search-wrap">
+      <input type="text" placeholder="Search for flowers, occasions…">
+      <button class="search-btn">Search</button>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <button class="signup-btn">Sign Up</button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <img class="page-hero-img" src="../Assets/banner-img-with-lext-embeded-text-enhanced.png" alt="Banner">
+  <div class="page-hero-inner">
+    <div class="page-hero-label">Reach Out</div>
+    <h1>Get in <em>Touch</em></h1>
+    <p>We'd love to hear from you — whether it's a custom order, a question, or just to say hello.</p>
+  </div>
+</section>
+
+<div class="breadcrumb" style="padding-top: 20px; padding-bottom: 20px;">
+  <a href="index.html">Home</a>
+  <span style="opacity:0.4">→</span>
+  <span>Contact</span>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-inner">
+
+    <!-- LEFT: INFO -->
+    <div class="contact-info">
+      <div class="section-label">Contact Info</div>
+      <h2 class="contact-heading">Let's talk <em>flowers</em></h2>
+      <p class="contact-sub">Our friendly team is ready to help with custom arrangements, delivery questions, or anything else you need.</p>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <div class="info-label">Location</div>
+            <div class="info-value">Davis Crescent, Newmarket, Auckland 1023</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <div class="info-label">Email</div>
+            <div class="info-value">hello@petalcrest.co.nz</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <div class="info-label">Phone</div>
+            <div class="info-value">04-404-404</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🚚</div>
+          <div class="info-text">
+            <div class="info-label">Delivery Zone</div>
+            <div class="info-value">Auckland & surrounds — same day available</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-hours">
+        <div class="hours-title">Opening Hours</div>
+        <div class="hours-row">
+          <span class="day">Monday – Friday</span>
+          <span class="time">8:00am – 6:00pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Saturday</span>
+          <span class="time">9:00am – 5:00pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Sunday</span>
+          <span class="time">10:00am – 3:00pm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="contact-form-wrap" id="contact-form">
+      <div class="form-heading">Send us a message</div>
+      <p class="form-sub">Fill in the form and we'll get back to you within 24 hours.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fname">First Name</label>
+          <input class="form-input" id="fname" type="text" placeholder="Aroha">
+          <div class="error-msg" id="fname-err">Please enter your first name.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lname">Last Name</label>
+          <input class="form-input" id="lname" type="text" placeholder="Williams">
+          <div class="error-msg" id="lname-err">Please enter your last name.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-input" id="email" type="email" placeholder="aroha@example.com">
+        <div class="error-msg" id="email-err">Please enter a valid email.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="occasion">Occasion (optional)</label>
+        <input class="form-input" id="occasion" type="text" placeholder="Birthday, Wedding, Anniversary…">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">Your Message</label>
+        <textarea class="form-textarea" id="message" placeholder="Tell us about your dream arrangement…"></textarea>
+        <div class="error-msg" id="msg-err">Please enter at least 5 characters.</div>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">
+        Send Message
+        <span style="font-size:18px">→</span>
+      </button>
+
+      <div class="success-banner" id="success-banner">
+        🌸 Thank you! Your message has been sent. We'll be in touch soon.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-mark">P</div>
+        <div class="logo-text">Petal<span>Crest</span></div>
+      </div>
+      <p>Artisan florists crafting beauty for Auckland and beyond. Every stem, chosen with love.</p>
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3191.9153163874626!2d174.77574087637933!3d-36.86844577222781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d4876a2522c9b%3A0x3cdae31c86711c20!2sDavis%20Crescent%2C%20Newmarket%2C%20Auckland%201023!5e0!3m2!1sen!2snz!4v1773698340660!5m2!1sen!2snz" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Discover</div>
+        <ul>
+          <li><a href="#">Buy & Sell</a></li>
+          <li><a href="#">Merchant</a></li>
+          <li><a href="#">Giving Back</a></li>
+          <li><a href="#">Help & Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <ul>
+          <li><a href="#">Staff</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Resources</div>
+        <ul>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Global</a></li>
+          <li><a href="#">Charts</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Follow Us</div>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-partners">
+    <span class="partners-label">Partners</span>
+    <span class="partner-pill">Company 01</span>
+    <span class="partner-pill">Company 02</span>
+    <span class="partner-pill">Company 03</span>
+    <span class="partner-pill">Company 04</span>
+    <span class="partner-pill">Company 05</span>
+    <span class="partner-pill">Company 06</span>
+    <span class="see-all">See all →</span>
+  </div>
+  <div class="footer-bottom">
+    <strong>PetalCrest</strong> · Contact us: email@gmail.com &nbsp;|&nbsp; 04-404-404 &nbsp;·&nbsp; © 2025 All rights reserved
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+function submitForm() {
+  const fname = document.getElementById('fname');
+  const lname = document.getElementById('lname');
+  const email = document.getElementById('email');
+  const msg = document.getElementById('message');
+  let valid = true;
+
+  function check(input, errId, condition) {
+    const err = document.getElementById(errId);
+    if (condition) {
+      input.classList.add('error'); err.classList.add('show'); valid = false;
+    } else {
+      input.classList.remove('error'); err.classList.remove('show');
+    }
+  }
+
+  check(fname, 'fname-err', fname.value.trim() === '');
+  check(lname, 'lname-err', lname.value.trim() === '');
+  check(email, 'email-err', email.value.trim() === '' || !email.checkValidity());
+  check(msg, 'msg-err', msg.value.trim().length < 5);
+
+  if (valid) {
+    const banner = document.getElementById('success-banner');
+    banner.classList.add('show');
+    fname.value = lname.value = email.value = msg.value = '';
+    document.getElementById('occasion').value = '';
+    setTimeout(() => banner.classList.remove('show'), 6000);
+  }
+}
+
+// clear errors on input
+document.querySelectorAll('.form-input, .form-textarea').forEach(el => {
+  el.addEventListener('input', () => el.classList.remove('error'));
+});
+</script>
+</body>
+</html>

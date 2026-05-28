@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{
+  box-sizing: border-box;
+}
+  body{
+  margin:0;
+  padding-top:80px;  /* same as header height */
+  /*padding-bottom:1000px;*/
+  font-family: Roboto, Arial;
+  background-color: rgb(255, 238, 240);
+
+  /*padding-bottom: 1000px;*/
+}
+    /*header code SARTS here*/
+
+.header{
+  background-color: rgb(255, 238, 240);
+  height:80px;
+  width: 100%;
+  position:fixed;
+  top:0;
+  left:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+.header-inner{
+  width:95%;
+  max-width:1700px;
+  display:flex;
+  align-items:center;
+}
+
+
+.logo-parent-div{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  min-width:170px;
+}
+
+.logo-img-child-div{
+  width:75px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;   /* ← ADD THIS */
+}
+
+/*.logo-img-child-div{
+  width:75px;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+  */
+
+.logo-image{
+  width:130%;
+  position:absolute;
+  right:-20px;
+  cursor:pointer;
+}
+
+.logo-name-child-div{
+  font-weight:bold;
+  font-size:18px;
+}
+
+
+.parent-div-that-contains-input-and-search-btn{
+  display:flex;
+  align-items:center;
+  margin-left:60px;  
+  flex:1;
+  max-width:650px;
+}
+
+.search-input-in-header{
+  flex:1;
+  padding-left:10px;
+  height:36px;
+  border:1px solid grey;
+  background-color:transparent;
+}
+
+.search-button-for-input-in-header,.search-button-for-search-bar-in-footer{
+  padding:10px 20px;
+  border:1px solid grey;
+  border-left:none;
+  background-color:#F9F3F3;
+  cursor:pointer;
+}
+
+.nav{
+  display:flex;
+  gap:28px;
+  margin-left:auto;   /* ← change this only */
+  white-space:nowrap;
+}
+/*.nav{
+  display:flex;
+  gap:28px;
+  margin-left: 150px;   
+  white-space:nowrap;
+}
+  */
+
+.para-that-will-redirect-to-home-page,
+.para-that-will-redirect-to-about-page,
+.para-that-will-redirect-to-contact-page{
+  font-size:20px;
+  cursor:pointer;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+}
+
+.home-para:hover,
+.about-para:hover,
+.contact-para:hover{
+  text-decoration:underline;
+}
+.contact-para{
+  font-weight: bold;
+}
+.home-para:active,
+.about-para:active,
+.contact-para:active{
+  opacity:0.2;
+}
+
+
+.sign-up-button{
+  margin-left: auto;
+  padding:10px 25px;
+  border-radius:100px;
+  border:1px solid lightgrey;
+  background-color:transparent;
+  cursor:pointer;
+  transition:0.3s, opacity 0.0000000005s;
+}
+
+.sign-up-button:hover{
+  background-color:rgb(255,211,217);
+  border-color:darkgrey;
+}
+
+.sign-up-button:active{
+  opacity:0.3;
+}
+
+  /*media queries START here*/
+
+/*media queiresy for mobile*/
+@media (max-width:768px){
+
+  .header{
+    height:auto;
+    padding:15px 0;
+  }
+
+  .header-inner{
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+  }
+
+  .parent-div-that-contains-input-and-search-btn{
+    width:90%;
+    margin-left:0;
+  }
+
+  .nav{
+    margin-left:0;
+  }
+
+  .sign-up-button{
+    margin-left:0;
+  }
+}
+
+/*media queiresy for mobile large tv screens */
+@media (min-width:1800px){
+
+  .header{
+    height:110px;
+  }
+
+  .logo-name-child-div{
+    font-size:24px;
+  }
+
+  .search-input-in-header{
+    height:45px;
+    font-size:18px;
+  }
+
+  .search-button-for-input-in-header{
+    font-size:18px;
+    padding:14px 30px;
+  }
+
+  .nav{
+    gap:40px;
+  }
+
+  .para-that-will-redirect-to-home-page,
+  .para-that-will-redirect-to-about-page,
+  .para-that-will-redirect-to-contact-page{
+    font-size:24px;
+  }
+
+  .sign-up-button{
+    font-size:18px;
+    padding:14px 35px;
+  }
+}
+/*media queries END here*/
+/*header code ENDS here*/
+
+
+/*Banner Css STARTS here*/
+.banner-img-div{
+  width: 100%;
+  /*height: 500px;*/
+  /*background-color: lightblue;*/
+  overflow:hidden;
+}
+.banner-image{
+  width:100%;
+  height:500px;
+  object-fit:cover;
+  display:block;
+}
+/*Mobile*/
+@media (max-width:768px){
+
+.banner-image{
+  height:220px;
+}
+
+}
+/*Tab*/
+@media (min-width:769px) and (max-width:1100px){
+
+.banner-image{
+  height:350px;
+}
+
+}
+
+/*Large TV*/
+@media (min-width:1800px){
+
+.banner-image{
+  height:650px;
+}
+
+}
+
+/*Banner CSS ENDS here*/
+
+/*Contact info STARTS here*/
+.parent-div-for-contact-info{
+/*background-color: red;*/
+width: 100%;
+height: 780px;
+margin-top: 100px;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+}
+.div-that-contains-headings-for-contact{
+  width: 100%;
+  /*background-color: lightblue ;*/
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+}
+.parent-div-that-will-contain-inputs-and-contact-info{
+  width: 100%;
+  height: 600px;
+  /*background-color: lightgreen;*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.heading-for-contact-info{
+  font-size: 34px;
+  font-family: Playfair Display;
+
+  /*background-color: lightpink;*/
+  margin: 0;
+}
+.sub-heading-fot-contact{
+  /*background-color: lightyellow;*/
+  margin: 0;
+  margin-top: -10px;
+}
+.div-that-will-contain-all-inputs-for-contact{
+  width: 550px;
+  height: 580px;
+  /*background-color: blue;*/
+  border: rgb(201, 201, 201) 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  transition: ease 0.3s;
+}
+.div-that-will-contain-all-inputs-for-contact:hover{
+  box-shadow: 0px 0px 10px gray;
+  background-color: rgb(255, 234, 236);
+}
+.div-that-will-contain-img-for-contact-page{
+  width: 550px;
+  height: 580px;
+  /*background-color: lightpink;*/
+  border: rgb(201, 201, 201) 1px solid;
+  transition: ease 0.3s;
+}
+.div-that-will-contain-img-for-contact-page:hover{
+  box-shadow: 0px 0px 10px gray;
+}
+.div-that-contains-name-input,.div-that-contains-email-input{
+  width: 100%;
+  /*background-color: red;*/
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.name-para-above-name-input{
+  width: 100%;
+  /*background-color: green;*/
+  height: 30px;
+}
+.name-input-div{
+  /*background-color: lightpink;*/
+}
+.div-that-contains-query-input{
+  width: 100%;
+  /*background-color: lightpink;*/
+  height: 155px; 
+  display: flex;
+  justify-content: center;
+}
+.actual-name-div-and-para,.actual-email-div-and-para{
+  /*background-color: lightblue;*/
+  width: 500px;
+  height: 70px;
+}
+.name-para,.email-para,.query-para{
+  margin: 0;
+}
+.name-input-for-contact-page,.email-input-for-contact-page{
+  width: 500px;
+  height: 40px;
+  margin-top: 7px;
+  border: black 1px solid;
+  border-radius: 4px;
+  background-color: transparent;
+}
+.query-input-for-contact-page{
+  width: 500px;
+  height: 100px;
+  margin-top: 7px;
+  border: black 1px solid;
+  border-radius: 4px;
+  background-color: transparent;
+}
+.actual-query-div-and-para{
+  /*background-color: lightblue;*/
+  width: 500px;
+  height: 150px;
+}
+.send-message-button{
+  padding: 13px 20px;
+    font-size: 20px;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: rgb(255, 219, 223);
+    border-width: 1px;
+    cursor: pointer;
+    background-color: rgb(255, 219, 223);
+    transition: 0.5s, border 0.2s, opacity
+}
+.send-message-button:hover{
+  border-color: black;
+border-style: dashed;
+border-radius: 0;
+}
+.send-message-button:active{
+  opacity: 0.4;
+}
+.div-that-containd-send-message-button{
+  /*background-color: red;*/
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  margin-top: -30px;
+}
+.div-send-message-btn-nested-div{
+  /*background-color: lightblue;*/
+  width: 500px;
+}
+.contact-information-img{
+  width: 100%;
+  height: 100%;
+}
+
+/*Media START*/
+/* ================= TV / Large Screens ================= */
+@media (min-width: 1600px) {
+
+.parent-div-that-will-contain-inputs-and-contact-info{
+  gap: 60px;
+}
+
+.div-that-will-contain-all-inputs-for-contact,
+.div-that-will-contain-img-for-contact-page{
+  width: 650px;
+  height: 520px;
+}
+
+.actual-name-div-and-para,
+.actual-email-div-and-para,
+.actual-query-div-and-para{
+  width: 580px;
+}
+
+.name-input-for-contact-page,
+.email-input-for-contact-page,
+.query-input-for-contact-page{
+  width: 580px;
+}
+
+.div-send-message-btn-nested-div{
+  width: 580px;
+}
+
+.heading-for-contact-info{
+  font-size: 40px;
+}
+
+}
+
+
+/* ================= Laptop ================= */
+@media (max-width: 1200px) {
+
+.div-that-will-contain-all-inputs-for-contact,
+.div-that-will-contain-img-for-contact-page{
+  width: 480px;
+}
+
+.actual-name-div-and-para,
+.actual-email-div-and-para,
+.actual-query-div-and-para{
+  width: 420px;
+}
+
+.name-input-for-contact-page,
+.email-input-for-contact-page,
+.query-input-for-contact-page{
+  width: 420px;
+}
+
+.div-send-message-btn-nested-div{
+  width: 420px;
+}
+
+}
+
+
+/* ================= Tablet ================= */
+@media (max-width: 900px) {
+
+.parent-div-for-contact-info{
+  height: auto;
+}
+
+.parent-div-that-will-contain-inputs-and-contact-info{
+  flex-direction: column;
+  height: auto;
+  gap: 40px;
+}
+
+.div-that-will-contain-all-inputs-for-contact,
+.div-that-will-contain-img-for-contact-page{
+  width: 80%;
+  height: auto;
+}
+
+.actual-name-div-and-para,
+.actual-email-div-and-para,
+.actual-query-div-and-para{
+  width: 100%;
+}
+
+.name-input-for-contact-page,
+.email-input-for-contact-page,
+.query-input-for-contact-page{
+  width: 100%;
+}
+
+.div-send-message-btn-nested-div{
+  width: 100%;
+}
+
+.contact-information-img{
+  height: auto;
+}
+
+}
+
+
+/* ================= Phone ================= */
+@media (max-width: 600px) {
+
+.heading-for-contact-info{
+  font-size: 26px;
+  text-align: center;
+}
+
+.sub-heading-fot-contact{
+  text-align: center;
+  padding: 0 20px;
+}
+
+.div-that-will-contain-all-inputs-for-contact,
+.div-that-will-contain-img-for-contact-page{
+  width: 92%;
+}
+
+.name-input-for-contact-page,
+.email-input-for-contact-page,
+.query-input-for-contact-page{
+  font-size: 16px;
+}
+
+.send-message-button{
+  width: 100%;
+}
+
+}
+/*Media END*/
+/*Contact info ENDS here*/
+
+STARTS here*/
+/* ==============================
+   BASE STYLES (DESKTOP / LAPTOP)
+   ============================== */
+   body {
+    margin: 0;
+    font-family: Roboto, Arial;
+  }
+  
+  .footer {
+    background-color: rgb(255, 231, 234);
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  /* MAIN CONTAINER: MAP + DISCOVER SECTIONS */
+  .div-that-contains-information-about-list-and-petal-crest {
+    display: flex;
+    flex-direction: row;     /* one line on desktop */
+    gap: 50px;
+    flex-wrap: nowrap;       /* prevent wrapping on desktop */
+    align-items: center;
+    justify-content: center;
+    width: 95%;
+    max-width: 1300px;
+  }
+  
+  /* MAP */
+  .div-that-contains-map {
+    width: 400px;
+    max-width: 90%;
+    height: 260px;
+    border-radius: 30px;
+    /* *background-color: rgb(212, 212, 212);*/ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .maps-iframe{
+    width: 100%;
+    height: 98%;
+    border-radius: 30px;
+  }
+  
+  /* DISCOVER / ABOUT / RESOURCES / SOCIAL SECTIONS */
+  .div-that-contains-discocver-recorces-etc {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: nowrap;       /* keep in one line on desktop */
+    align-items: stretch;    /* stretch all boxes to same height */
+    width: 900px;
+    max-width: 100%;
+    /*background-color: lightgreen;*/
+    padding: 10px 0;
+  }
+  
+  .parent-div-for-discover {
+    flex: 1 1 130px;          /* flexible width, but maintain min width */
+    min-width: 130px;
+    max-width: 187px;         /* original width */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;     /* stretch inner content to full height */
+  }
+  
+  .discover-catogery-div {
+    width: 100%;
+    height: 100%;             /* fill parent height */
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: flex-start;
+    align-items: stretch;     /* top alignment + same width */
+  }
+  
+  .discover-div {
+    width: 100%;
+    height: 30px;
+    /*background-color: lightgrey;*/
+    display: flex;
+    align-items: center;
+    font-size: 23px;
+  }
+  
+  .all-four-links-under-discover-catogey-parent-div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    /*background-color: lightblue;*/
+  }
+  
+  .buy-and-sell-div {
+    width: 100%;
+    /*background-color: wheat;*/
+  }
+  
+  .buy-and-sell-para {
+    margin: 0;
+    font-size: 14px;
+    display: inline-block;
+    /*background-color: red;*/
+    cursor: pointer;
+  }
+  
+  .buy-and-sell-para:hover {
+    text-decoration: underline;
+  }
+  
+  /* PARTNERS SECTION */
+  .div-that-contains-our-partners {
+    width: 95%;
+    max-width: 1300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*background-color: lightblue;*/
+    padding: 10px 0;
+  }
+  
+  .parent-div-for-our-partner {
+    display: flex;
+    width: 97%;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    /*background-color: lightpink;*/
+    flex-wrap: wrap;
+  }
+  
+  .one-of-two-parent-divs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    /*background-color: lightgreen;*/
+    width: 780px;
+    max-width: 100%;
+  }
+  
+  .div-that-contains-our-partners-text {
+    width: 100px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    font-size: 15px;
+    /*background-color: blue;*/
+  }
+  
+  .div-that-contains-company-one-two-etc {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    /*background-color: yellow;*/
+    width: 670px;
+    max-width: 100%;
+  }
+  
+  .company-one-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    /*background-color: wheat;*/
+    min-width: 80px;
+    padding: 2px 5px;
+  }
+  
+  .company-one-para {
+    margin: 0;
+    cursor: pointer;
+  }
+  
+  .company-one-para:hover {
+    text-decoration: underline;
+  }
+  
+  .tow-of-wto-parent-divs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 100%;
+    /*background-color: wheat;*/
+  }
+  
+  .see-all-para {
+    font-size: 11px;
+    cursor: pointer;
+  }
+  
+  .see-all-para:hover {
+    text-decoration: underline;
+  }
+  
+  .see-all-para:active {
+    opacity: 0.4;
+  }
+  
+  /* ============================
+     MEDIA QUERIES
+     ============================ */
+  
+  /* MOBILE: stack map + discover */
+  @media (max-width: 600px) {
+    .div-that-contains-information-about-list-and-petal-crest {
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  
+    .div-that-contains-map {
+      width: 100%;
+      max-width: 400px;
+    }
+  
+    .div-that-contains-discocver-recorces-etc {
+      width: 100%;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  
+    .parent-div-for-discover {
+      width: 45%;
+      min-width: 120px;
+    }
+  
+    .one-of-two-parent-divs {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* TABLET / SMALL DESKTOP: stack lightly if needed */
+  @media (min-width: 601px) and (max-width: 905px) {
+    .div-that-contains-information-about-list-and-petal-crest {
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  
+    .div-that-contains-map {
+      width: 90%;
+      max-width: 400px;
+    }
+  
+    .div-that-contains-discocver-recorces-etc {
+      width: 100%;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  
+    .parent-div-for-discover {
+      width: 130px;
+    }
+  
+    .one-of-two-parent-divs {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* TV / LARGE SCREENS */
+  @media (min-width: 1600px) {
+    .div-that-contains-map {
+      width: 500px;
+      height: 300px;
+    }
+  
+    .div-that-contains-information-about-list-and-petal-crest {
+      gap: 100px;
+    }
+  
+    .div-that-contains-discocver-recorces-etc {
+      gap: 30px;
+    }
+  }
+
+/*meida quyries END here for footer*/
+.bottom-footer{
+  width: 100%;
+  margin-top: 10px;
+  background-color: rgb(255, 231, 234);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+/*footer css ENDS here*/
+
+</style>
+</head>
+
+<body>
+  
+<!--header STARTS here-->
+<header class="header">
+  <div class="header-inner">
+
+    <!--logo-->
+    <div class="logo-parent-div">
+      <div class="logo-img-child-div">
+        <img class="logo-image" src="../Assets/logo-bouque-img.png" alt="Logo Img">
+      </div>
+      <div class="logo-name-child-div">
+        FlowerShop
+      </div>
+    </div>
+
+    <!--input-->
+    <div class="parent-div-that-contains-input-and-search-btn">
+      <input class="search-input-in-header" placeholder="Search">
+      <button style="padding: 9.5px 20px" class="search-button-for-input-in-header">Search</button>
+    </div>
+
+    <!--nav STARTS here-->
+    <nav class="nav">
+      <div class="para-that-will-redirect-to-home-page">
+       <a href="http://127.0.0.1:5500/HTML/index.html"><p class="home-para">Home</p></a>
+      </div>
+      <div class="para-that-will-redirect-to-about-page">
+      <a href="http://127.0.0.1:5500/HTML/about.html"><p class="about-para">About</p></a>
+      </div>
+      <div class="para-that-will-redirect-to-contact-page">
+      <a href="http://127.0.0.1:5500/HTML/contact.html"><p class="contact-para">Contact</p></a>
+      </div>
+    </nav>
+<!--nav ENDS here-->
+    
+<!-- SIGN UP -->
+    <button class="sign-up-button">
+      Sign Up
+    </button>
+
+  </div>
+</header>
+<!--header ENDS here-->
+
+
+<div class="banner-img-div">
+  <img class="banner-image" src="..//Assets/banner-img-with-lext-embeded-text-enhanced.png" alt="Banner Img">
+</div>
+
+
+
+<!--Banner ENDS here-->
+
+<!--parent div for contacg info STARTS here-->
+
+
+<div class="parent-div-for-contact-info">
+<div class="div-that-contains-headings-for-contact">
+  <p class="heading-for-contact-info">
+    Get in Touch with Us
+  </p>
+  <p class="sub-heading-fot-contact">
+    We'd love to hear from you. Get in touch with our friendly team for any questions or special requests.
+  </p>
+</div>
+<div class="parent-div-that-will-contain-inputs-and-contact-info">
+
+  <div class="div-that-will-contain-all-inputs-for-contact">
+    
+    <!--three divs: name, email, and send querys START-->
+    <!--Name-->
+    <div class="div-that-contains-name-input">
+      <div class="actual-name-div-and-para">
+      <p class="name-para">
+        Name
+      </p>
+      <input class="name-input-for-contact-page" type="text">
+      </div>
+          </div>
+          <p style="margin: -20px; color: red" class="para-below-name-input"></p>
+<!--Email-->
+    <div class="div-that-contains-email-input">
+
+
+        <div class="actual-email-div-and-para">
+        <p class="email-para">
+          Email
+        </p>
+        <input class="email-input-for-contact-page" type="email">
+            <!-- Hello below Email input -->
+    
+        </div>
+
+
+    </div>
+    <p style="margin: 0; color: red" class="para-below-email-input"></p>
+
+    <!--query-->
+    <div class="div-that-contains-query-input">
+      <div class="actual-query-div-and-para">
+        <p class="query-para">
+          Enter Query
+        </p>
+        <textarea class="query-input-for-contact-page">
+        </textarea>
+        </div>
+      
+
+       
+    </div>
+    <p style="margin: 0; color: red" class="para-below-enter-query-input"></p>
+
+    <div class="div-that-containd-send-message-button">
+    <div class="div-send-message-btn-nested-div">
+      <button class="send-message-button" onclick="
+        onclickonSendMessageBtn();
+        ">
+        Send Message
+      </button>
+    </div>
+    </div>
+<p style="margin: 0; color: green;" class="para-below-send-btn"></p>
+    <!--three divs: name, email, and send querys END-->
+
+  </div>
+
+  
+  <div class="div-that-will-contain-img-for-contact-page">
+    <img class="contact-information-img" src="../Assets/contact-information-img-enhanced.jpg" alt="Contact Img">
+  </div>
+
+</div>
+
+
+</div>
+
+<!--parent div for contacg info ENDS here-->
+
+
+<!--Footer STARTS here-->
+
+<!--Footer STARTS here-->
+
+<div class="footer">
+  <div class="div-that-contains-information-about-list-and-petal-crest">
+  
+  
+    <div class="div-that-contains-map">
+      <iframe class="maps-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3191.9153163874626!2d174.77574087637933!3d-36.86844577222781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d4876a2522c9b%3A0x3cdae31c86711c20!2sDavis%20Crescent%2C%20Newmarket%2C%20Auckland%201023!5e0!3m2!1sen!2snz!4v1773698340660!5m2!1sen!2snz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  
+    <div class="div-that-contains-discocver-recorces-etc">
+     <!---->
+     <div class="parent-div-for-discover">
+      <div class="discover-catogery-div">
+        <div class="discover-div">
+          Discover
+        </div>
+  <div class="all-four-links-under-discover-catogey-parent-div">
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Buy & Sell
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Merchant
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Giving back
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Help & Support
+  </p>
+  </div>
+  </div>
+  
+  
+  
+      </div>
+    </div>
+  
+    <!---->
+    <div class="parent-div-for-discover">
+      <div class="discover-catogery-div">
+        <div class="discover-div">
+          About
+        </div>
+  <div class="all-four-links-under-discover-catogey-parent-div">
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Staff
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Team
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Careers
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Blog
+  </p>
+  </div>
+  </div>
+  
+  
+  
+      </div>
+    </div>
+  
+    <!---->
+    <div class="parent-div-for-discover">
+      <div class="discover-catogery-div">
+        <div class="discover-div">
+          Resources
+        </div>
+  <div class="all-four-links-under-discover-catogey-parent-div">
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Securety
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Global
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Charts
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Privacy
+  </p>
+  </div>
+  </div>
+  
+  
+  
+      </div>
+    </div>
+    <!---->
+    <div class="parent-div-for-discover">
+      <div class="discover-catogery-div">
+        <div class="discover-div">
+          Social
+        </div>
+  <div class="all-four-links-under-discover-catogey-parent-div">
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Facebook
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Twitter
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Instagram
+  </p>
+  </div>
+  
+  <div class="buy-and-sell-div">
+  <p class="buy-and-sell-para">
+    Googleplus
+  </p>
+  </div>
+  </div>
+  
+  
+  
+      </div>
+    </div>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <div class="div-that-contains-our-partners">
+  
+  <div class="parent-div-for-our-partner">
+  <div class="one-of-two-parent-divs">
+    
+  <div class="div-that-contains-our-partners-text">
+    Our Partners:
+  </div>
+  <div class="div-that-contains-company-one-two-etc">
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+    <div class="company-one-div">
+      <p class="company-one-para">
+        Company 01
+      </p>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  </div>
+  <div class="tow-of-wto-parent-divs">
+  <p class="see-all-para">
+    See All ⇒
+  </p>
+  </div>
+  </div>
+  
+  
+  
+  </div>
+  
+  
+    </div>
+
+<div class="bottom-footer">
+  Contact us: email@gmail.com | 04-404-404
+</div>
+
+<!--Footer ENDS here-->
+  
+  
+<script>
+  //script $$$__ELEMrunCode$$$$$_--
+  function adjustBodyPadding() {
+    const header = document.querySelector(".header");
+    const headerHeight = header.offsetHeight;
+    document.body.style.paddingTop = headerHeight + "px";
+  }
+
+  // Run on load
+  window.addEventListener("load", adjustBodyPadding);
+
+  // Run on resize
+  window.addEventListener("resize", adjustBodyPadding);
+
+function onclickEven_$$Enter() {
+  const footerText = document.querySelector('.js-para-that-contains-foorter-text');
+}
+
+function onclickonSendMessageBtn() {
+  const paraBelowNameInputElem = document.querySelector('.para-below-name-input');
+  const paraBelowEmailInpputElem = document.querySelector('.para-below-email-input');
+  let paraBelowEterQueryInputElem = document.querySelector('.para-below-enter-query-input');
+  const paraBelowSendBtnElem = document.querySelector('.para-below-send-btn');
+  const nameInputElem = document.querySelector('.name-input-for-contact-page');
+  let nameinputValue = nameInputElem.value
+  const emailInputElem = document.querySelector('.email-input-for-contact-page');
+  const emailInputValue = emailInputElem.value
+  let enterQueryInputElem = document.querySelector('.query-input-for-contact-page');
+  const enterqueryinputValue = enterQueryInputElem.value
+  const paraBelowBtn = document.querySelector('.para-below-send-btn');
+
+  let isFormValid = true; // assume it's valid initially
+
+// Name check
+if (nameinputValue === '') {
+    paraBelowNameInputElem.innerText = 'Please enter Name to proceed';
+    isFormValid = false;
+} else {
+    paraBelowNameInputElem.innerText = '';
+}
+
+// Email check
+if (emailInputValue === '') {
+    paraBelowEmailInpputElem.innerText = 'Please enter Email to proceed';
+    isFormValid = false;
+} else if (!emailInputElem.checkValidity()) {
+    paraBelowEmailInpputElem.innerText = 'Incorrect email format';
+    isFormValid = false;
+} else {
+    paraBelowEmailInpputElem.innerText = '';
+}
+
+// Query check
+if (enterqueryinputValue.trim() === '') {
+    paraBelowEterQueryInputElem.innerText = 'Please enter query';
+    isFormValid = false;
+} else if (enterqueryinputValue.trim().length < 5) {
+    paraBelowEterQueryInputElem.innerText = 'Please enter at least 5 characters';
+    isFormValid = false;
+} else {
+    paraBelowEterQueryInputElem.innerText = '';
+}
+
+// Now you can check if the form is valid
+if (isFormValid) {
+  paraBelowBtn.innerText = 'Message Sent!'
+  nameinputValue = '';
+
+    // You can submit the form here
+} else {
+  paraBelowBtn.innerText = '';
+}
+
+}
+
+</script>
+
+</body>
+</html>
